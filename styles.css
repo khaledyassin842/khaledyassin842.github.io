@@ -284,11 +284,18 @@ html[data-theme="light"] .icon-sun { display: none; }
 
 .hero-figure {
   margin: 0;
-  max-width: 15rem;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
   color: var(--line-strong);
 }
 
 .hero-figure svg { display: block; width: 100%; height: auto; }
+
+/* phones and tablets get a wide plate that fills the column edge to edge;
+   the portrait plate is for the two-column desktop hero only */
+.hero-figure svg.fig-portrait { display: none; }
+.hero-figure svg.fig-wide { display: block; }
 
 @media (min-width: 56rem) {
   .hero-grid {
@@ -313,8 +320,11 @@ html[data-theme="light"] .icon-sun { display: none; }
     width: clamp(14.5rem, 17.6vw, 15.75rem);
     max-width: none;
     justify-self: start;
+    margin-inline: 0;
     margin-block-start: clamp(0.75rem, 1.4vw, 1.1rem);
   }
+  .hero-figure svg.fig-portrait { display: block; }
+  .hero-figure svg.fig-wide { display: none; }
 }
 
 .hero-role {

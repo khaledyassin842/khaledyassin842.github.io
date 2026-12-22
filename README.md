@@ -25,9 +25,12 @@ Hero (with the animated blueprint figure beside the name), About, How I work, Se
 
 The blueprint figure is inline SVG and sits in the hero, right of the name block
 on desktop and below the link row on phones (it mirrors to the left in Arabic).
-The accent curve draws itself, the three labels (think / design / build) land in
-sequence, then a slow pulse travels the curve. It is `aria-hidden` decoration and
-holds its finished state under `prefers-reduced-motion`.
+It is two compositions of the same drawing: a tall 300x380 plate beside the name
+from 56rem up, and a wide 420x230 band that spans the full content width on
+phones, so there is no one-sided gap under the text. The accent curve draws
+itself, the three labels (think / design / build) land in sequence, then a slow
+pulse travels the curve. It is `aria-hidden` decoration and holds its finished
+state under `prefers-reduced-motion`.
 
 ## Swapping in a real project cover
 
