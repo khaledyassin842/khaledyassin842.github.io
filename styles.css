@@ -67,6 +67,7 @@
   --chip: rgba(255, 255, 255, 0.07);
   --accent: #e0a45c;
   --accent-line: rgba(224, 164, 92, 0.34);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   color-scheme: dark;
 }
 
@@ -102,7 +103,8 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html.js .reveal:not(.is-in) { opacity: 1; transform: none; }
 }
 
 body {
@@ -154,8 +156,11 @@ html[lang="ar"] .mark [lang="en"] { display: none !important; }
   background: var(--bg-blur);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), background-color 0.3s var(--ease);
 }
+
+.topbar.is-scrolled { border-bottom-color: var(--line); }
 
 .topbar-inner {
   display: flex;
@@ -457,7 +462,7 @@ html[lang="ar"] .facts dt {
   background: var(--surface);
   border: 1px solid var(--line);
   overflow: hidden;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s var(--ease), transform 0.25s var(--ease);
 }
 
 .card-wide .cover { --ratio: 16 / 9; }
@@ -469,9 +474,17 @@ html[lang="ar"] .facts dt {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.3s var(--ease);
 }
 
-.card:hover .cover { border-color: var(--line-strong); }
+.card:hover .cover,
+.card:focus-visible .cover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.card:hover .cover img,
+.card:focus-visible .cover img { transform: scale(1.02); }
 
 .card-body { margin-top: 1rem; }
 
@@ -486,7 +499,14 @@ html[lang="ar"] .facts dt {
   font-size: 1.12rem;
   font-weight: 500;
   letter-spacing: -0.01em;
+  transition: transform 0.2s var(--ease);
 }
+
+.card:hover h3,
+.card:focus-visible h3 { transform: translateX(2px); }
+
+html[dir="rtl"] .card:hover h3,
+html[dir="rtl"] .card:focus-visible h3 { transform: translateX(-2px); }
 
 html[lang="ar"] .card h3 { font-weight: 600; }
 
@@ -747,4 +767,40 @@ html[lang="ar"] .footer span {
   font-size: 0.8rem;
   letter-spacing: 0;
   text-transform: none;
+}
+
+
+/* ---------- motion ---------- */
+/* Hidden only when JavaScript is running; without JS everything stays visible. */
+html.js .reveal {
+  transition: opacity 0.36s var(--ease), transform 0.36s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+html.js .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero-role { animation: rise 0.45s var(--ease) both; animation-delay: 0.05s; }
+  html.js .hero h1 { animation: rise 0.6s var(--ease) both; animation-delay: 0.12s; }
+  html.js .hero-line { animation: rise 0.6s var(--ease) both; animation-delay: 0.2s; }
+  html.js .hero-links { animation: rise 0.6s var(--ease) both; animation-delay: 0.28s; }
+}
+
+/* Colour easing while the theme flips, then removed again. */
+html.theme-anim,
+html.theme-anim body {
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+html.theme-anim :is(header, section, footer, div, span, p, h1, h2, h3, a, li, dt, dd, svg, path, circle, rect, line) {
+  transition: color 0.3s var(--ease), background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease), fill 0.3s var(--ease), stroke 0.3s var(--ease);
 }

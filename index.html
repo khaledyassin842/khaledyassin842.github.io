@@ -13,6 +13,7 @@
 <script>
 /* Restore saved preferences before first paint (theme, language). */
 (function () {
+  document.documentElement.classList.add("js");
   try {
     var t = localStorage.getItem("ky-theme");
     if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
