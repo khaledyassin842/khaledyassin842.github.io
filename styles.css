@@ -885,10 +885,15 @@ main,
 
 .bg-grid {
   position: absolute;
-  inset: -20%;
+  /* fixed bleed, not a percentage: the layer must stay wider than the viewport
+     at any height so the parallax and the drift can never walk its edge inside
+     the frame and leave a bare band */
+  inset: -200px;
   background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px);
   background-size: 26px 26px;
-  translate: 0 calc(var(--sy, 0) * -0.1px);
+  /* --sy is already wrapped to one tile by app.js, so this offset stays inside
+     +-52px however far the page is scrolled */
+  translate: 0 calc(var(--sy, 0) * 1px);
   animation: drift 55s linear infinite;
   will-change: transform;
 }
@@ -900,8 +905,11 @@ main,
 
 .bg-glow {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 520px at var(--gx, 50%) var(--gy, 30%), var(--glow), transparent 100%);
+  /* oversized by more than the wash travel on each axis, so the layer's own
+     edge can never enter the frame while it slides; the gradient is cut off
+     inside the bleed instead of at the screen edge */
+  inset: -160px -80px;
+  background: radial-gradient(circle 520px at var(--gx, 50%) var(--gy, 35%), var(--glow), transparent 100%);
   opacity: 0.6;
   transition: opacity 0.45s var(--ease);
 }

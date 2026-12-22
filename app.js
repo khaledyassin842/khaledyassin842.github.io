@@ -197,8 +197,11 @@
 
   if (bgGrid && !reduceMotion.matches) {
     var scrollQueued = false;
+    /* The dot pattern repeats every 26px, so the parallax offset is wrapped to
+       one tile: the grid still slides against the page, but the layer can never
+       travel far enough to expose its own edge at the bottom of the screen. */
     var paintGrid = function () {
-      bgGrid.style.setProperty("--sy", String(window.scrollY));
+      bgGrid.style.setProperty("--sy", String(-(window.scrollY * 0.1) % 52));
       scrollQueued = false;
     };
     window.addEventListener("scroll", function () {
@@ -214,8 +217,10 @@
     var gx = 0;
     var gy = 0;
     var paintGlow = function () {
-      bgGlow.style.setProperty("--gx", gx + "px");
-      bgGlow.style.setProperty("--gy", gy + "px");
+      /* the glow layer is inset by -160px -80px so it can slide without showing
+         an edge, so the pointer position is offset by the same bleed */
+      bgGlow.style.setProperty("--gx", (gx + 80) + "px");
+      bgGlow.style.setProperty("--gy", (gy + 160) + "px");
       glowQueued = false;
     };
     window.addEventListener("pointermove", function (event) {
