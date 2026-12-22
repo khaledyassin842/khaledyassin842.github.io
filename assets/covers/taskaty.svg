@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <title>Taskaty cover</title>
+  <rect width="1200" height="900" fill="#17171a"/>
+  <g fill="#3a3a40">
+    <rect x="150" y="200" width="120" height="16" rx="8"/>
+    <rect x="460" y="200" width="120" height="16" rx="8"/>
+    <rect x="770" y="200" width="120" height="16" rx="8"/>
+  </g>
+  <g fill="#232329">
+    <rect x="150" y="252" width="280" height="120" rx="16"/>
+    <rect x="150" y="400" width="280" height="120" rx="16"/>
+    <rect x="150" y="548" width="280" height="120" rx="16"/>
+    <rect x="460" y="400" width="280" height="120" rx="16"/>
+    <rect x="770" y="252" width="280" height="120" rx="16"/>
+  </g>
+  <rect x="460" y="252" width="280" height="120" rx="16" fill="#e0a45c"/>
+  <rect x="770" y="400" width="280" height="120" rx="16" fill="none" stroke="#33333a" stroke-width="2" stroke-dasharray="10 12"/>
+</svg>
