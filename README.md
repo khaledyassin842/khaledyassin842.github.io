@@ -20,13 +20,14 @@ Static site, no build step. Upload the whole folder to any static host
 
 ## Sections
 
-Hero, About (with the animated blueprint figure), How I work, Selected work
+Hero (with the animated blueprint figure beside the name), About, How I work, Selected work
 (with the All / Mobile / Web filter), Education, Courses, Services, Contact.
 
-The About figure is inline SVG: the accent curve draws itself, the three labels
-(think / design / build) land in sequence, then a slow pulse travels the curve.
-It is `aria-hidden` decoration and holds its finished state under
-`prefers-reduced-motion`.
+The blueprint figure is inline SVG and sits in the hero, right of the name block
+on desktop and below the link row on phones (it mirrors to the left in Arabic).
+The accent curve draws itself, the three labels (think / design / build) land in
+sequence, then a slow pulse travels the curve. It is `aria-hidden` decoration and
+holds its finished state under `prefers-reduced-motion`.
 
 ## Swapping in a real project cover
 

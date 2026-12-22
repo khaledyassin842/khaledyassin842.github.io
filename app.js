@@ -135,6 +135,9 @@
       }
     });
 
+    var heroFigure = document.querySelector(".hero-figure");
+    if (heroFigure) items.push({ el: heroFigure, delay: 0 });
+
     var footer = document.querySelector(".footer");
     if (footer) items.push({ el: footer, delay: 0 });
 

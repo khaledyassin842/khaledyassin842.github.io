@@ -279,6 +279,34 @@ html[data-theme="light"] .icon-sun { display: none; }
   }
 }
 
+/* hero: text block on one side, the blueprint plate beside the name */
+.hero-grid { display: grid; gap: 2rem; width: 100%; }
+
+.hero-figure {
+  margin: 0;
+  max-width: 15rem;
+  color: var(--line-strong);
+}
+
+.hero-figure svg { display: block; width: 100%; height: auto; }
+
+@media (min-width: 56rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+  /* beside the plate the name breaks on its own measure rather than balancing
+     into three short lines */
+  .hero-grid h1 { text-wrap: normal; }
+  .hero-figure {
+    width: clamp(15rem, 20vw, 18.5rem);
+    max-width: none;
+    justify-self: start;
+    margin-block-start: clamp(2rem, 3.6vw, 2.9rem);
+  }
+}
+
 .hero-role {
   display: flex;
   align-items: center;
@@ -351,6 +379,11 @@ html[lang="ar"] .hero-line { line-height: 1.85; max-width: 40ch; }
 
 .hero-links a:hover { color: var(--accent); border-color: var(--accent-line); }
 
+/* on the narrowest phones the four links need a tighter gutter to stay on one line */
+@media (max-width: 27rem) {
+  .hero-links { gap: 0.5rem 1.1rem; }
+}
+
 /* ---------- sections ---------- */
 .section {
   padding-block: clamp(2.75rem, 7vw, 5rem);
@@ -412,7 +445,6 @@ html[lang="ar"] .about p { line-height: 1.9; max-width: 60ch; }
 .facts {
   display: grid;
   gap: 0.85rem;
-  max-width: 34rem;
   margin: clamp(1.75rem, 4vw, 2.25rem) 0 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
@@ -955,19 +987,7 @@ main,
   border-color: var(--line-strong);
 }
 
-/* ---------- about figure ---------- */
-.about {
-  display: grid;
-}
-
-.about-figure {
-  margin: 0 0 1.75rem;
-  max-width: 17rem;
-  color: var(--line-strong);
-}
-
-.about-figure svg { display: block; width: 100%; height: auto; }
-
+/* ---------- blueprint plate (hero) ---------- */
 .fig-grid-line { stroke: currentColor; stroke-width: 0.6; opacity: 0.4; }
 .fig-frame { stroke: currentColor; stroke-width: 0.8; opacity: 0.85; }
 .fig-tick { stroke: currentColor; stroke-width: 0.9; opacity: 0.75; }
@@ -984,39 +1004,22 @@ html[lang="ar"] .fig-label--en { display: none; }
 .fig-dot { fill: var(--accent); }
 .fig-leader { stroke: var(--accent); stroke-width: 0.8; opacity: 0.5; fill: none; }
 
-@media (min-width: 56rem) {
-  .about {
-    grid-template-columns: minmax(0, 1fr) 19.5rem;
-    column-gap: clamp(2rem, 4vw, 3rem);
-  }
-  .about > :not(.about-figure) { grid-column: 1; }
-  .about-figure {
-    grid-column: 2;
-    grid-row: 1 / span 24;
-    align-self: start;
-    margin: 0.2rem 0 0;
-    max-width: none;
-  }
-}
-
-html[dir="rtl"] .about-figure { grid-column: 2; }
-
 /* the stroke traces itself in, then the callouts land in sequence */
-html.js .about.reveal:not(.is-in) .fig-stroke { stroke-dasharray: 780; stroke-dashoffset: 780; }
-html.js .about.reveal:not(.is-in) .fig-callout { opacity: 0; }
+html.js .hero-figure.reveal:not(.is-in) .fig-stroke { stroke-dasharray: 780; stroke-dashoffset: 780; }
+html.js .hero-figure.reveal:not(.is-in) .fig-callout { opacity: 0; }
 
-html.js .about.reveal.is-in .fig-stroke {
+html.js .hero-figure.reveal.is-in .fig-stroke {
   stroke-dasharray: 780;
   animation: fig-draw 1.7s var(--ease) forwards;
 }
 
-html.js .about.reveal.is-in .fig-callout {
+html.js .hero-figure.reveal.is-in .fig-callout {
   animation: fig-fade 0.55s var(--ease) both;
 }
 
-html.js .about.reveal.is-in .fig-callout:nth-of-type(1) { animation-delay: 1.05s; }
-html.js .about.reveal.is-in .fig-callout:nth-of-type(2) { animation-delay: 1.25s; }
-html.js .about.reveal.is-in .fig-callout:nth-of-type(3) { animation-delay: 1.45s; }
+html.js .hero-figure.reveal.is-in .fig-callout:nth-of-type(1) { animation-delay: 1.05s; }
+html.js .hero-figure.reveal.is-in .fig-callout:nth-of-type(2) { animation-delay: 1.25s; }
+html.js .hero-figure.reveal.is-in .fig-callout:nth-of-type(3) { animation-delay: 1.45s; }
 
 @keyframes fig-draw {
   from { stroke-dashoffset: 780; }
@@ -1029,8 +1032,8 @@ html.js .about.reveal.is-in .fig-callout:nth-of-type(3) { animation-delay: 1.45s
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .about.reveal.is-in .fig-grid-fill { animation: fig-drift 90s linear infinite alternate; }
-  html.js .about.reveal.is-in .fig-pulse { animation: fig-travel 16s linear infinite 1.8s; }
+  html.js .hero-figure.reveal.is-in .fig-grid-fill { animation: fig-drift 90s linear infinite alternate; }
+  html.js .hero-figure.reveal.is-in .fig-pulse { animation: fig-travel 16s linear infinite 1.8s; }
 }
 
 @keyframes fig-drift {
@@ -1044,10 +1047,12 @@ html.js .about.reveal.is-in .fig-callout:nth-of-type(3) { animation-delay: 1.45s
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .about.reveal .fig-stroke { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
-  html.js .about.reveal .fig-callout { opacity: 1; animation: none; }
-  html.js .about.reveal .fig-pulse { display: none; }
-  html.js .about.reveal .fig-grid-fill { animation: none; }
+  /* finished state, whether or not the reveal classes ever land */
+  html.js .hero-figure.reveal:not(.is-in) { opacity: 1; transform: none; }
+  html.js .hero-figure .fig-stroke { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+  html.js .hero-figure .fig-callout { opacity: 1; animation: none; }
+  html.js .hero-figure .fig-pulse { display: none; }
+  html.js .hero-figure .fig-grid-fill { animation: none; }
 }
 
 /* ---------- how I work ---------- */
