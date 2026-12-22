@@ -67,8 +67,8 @@
   --chip: rgba(255, 255, 255, 0.07);
   --accent: #e0a45c;
   --accent-line: rgba(224, 164, 92, 0.34);
-  --dot: rgba(255, 255, 255, 0.055);
-  --glow: rgba(224, 164, 92, 0.1);
+  --dot: rgba(255, 255, 255, 0.105);
+  --glow: rgba(224, 164, 92, 0.17);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   color-scheme: dark;
 }
@@ -86,8 +86,8 @@ html[data-theme="light"] {
   --chip: rgba(0, 0, 0, 0.055);
   --accent: #a45d13;
   --accent-line: rgba(164, 93, 19, 0.32);
-  --dot: rgba(0, 0, 0, 0.05);
-  --glow: rgba(164, 93, 19, 0.07);
+  --dot: rgba(0, 0, 0, 0.075);
+  --glow: rgba(164, 93, 19, 0.11);
   color-scheme: light;
 }
 
@@ -829,10 +829,10 @@ main,
 .bg-grid {
   position: absolute;
   inset: -20%;
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.3px);
+  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px);
   background-size: 26px 26px;
-  translate: 0 calc(var(--sy, 0) * -0.06px);
-  animation: drift 140s linear infinite;
+  translate: 0 calc(var(--sy, 0) * -0.1px);
+  animation: drift 55s linear infinite;
   will-change: transform;
 }
 
@@ -844,20 +844,28 @@ main,
 .bg-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle 420px at var(--gx, 50%) var(--gy, 30%), var(--glow), transparent 100%);
-  opacity: 0;
+  background: radial-gradient(circle 520px at var(--gx, 50%) var(--gy, 30%), var(--glow), transparent 100%);
+  opacity: 0.6;
   transition: opacity 0.45s var(--ease);
 }
 
 .bg-glow.is-on { opacity: 1; }
 
 @media (hover: none), (pointer: coarse) {
-  .bg-glow { display: none; }
+  .bg-glow {
+    opacity: 1;
+    animation: wash 34s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wash {
+  from { translate: -7% -5%; }
+  to { translate: 7% 9%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bg-grid { animation: none; translate: none; }
-  .bg-glow { display: none; }
+  .bg-glow { display: none; animation: none; }
 }
 
 /* ---------- see more ---------- */
