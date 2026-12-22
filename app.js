@@ -7,13 +7,13 @@
 
   var TEXT = {
     en: {
-      title: "Khaled Ashraf Yassin · UX/UI Designer",
-      desc: "Khaled Ashraf Yassin, UX/UI designer with a strong technical background in communication and computer engineering. Mobile and web product design: UX research, wireframing, prototyping and high-fidelity UI in Figma.",
+      title: "Khaled Yassin · UX/UI Designer",
+      desc: "Khaled Yassin, UX/UI designer with a strong technical background in communication and computer engineering. Mobile and web product design: UX research, wireframing, prototyping and high-fidelity UI in Figma.",
       themeLabel: { dark: "Switch to light theme", light: "Switch to dark theme" }
     },
     ar: {
-      title: "خالد أشرف ياسين · مصمم تجربة وواجهة مستخدم",
-      desc: "خالد أشرف ياسين، مصمم تجربة وواجهة مستخدم بخلفية تقنية في هندسة الاتصالات والحاسبات. تصميم تطبيقات موبايل وويب: بحث المستخدم، wireframes، prototyping، وواجهة نهائية في Figma.",
+      title: "خالد ياسين · مصمم تجربة وواجهة مستخدم",
+      desc: "خالد ياسين، مصمم تجربة وواجهة مستخدم بخلفية تقنية في هندسة الاتصالات والحاسبات. تصميم تطبيقات موبايل وويب: بحث المستخدم، wireframes، prototyping، وواجهة نهائية في Figma.",
       themeLabel: { dark: "التبديل للوضع الفاتح", light: "التبديل للوضع الغامق" }
     }
   };

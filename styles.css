@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Khaled Ashraf Yassin · portfolio
+   Khaled Yassin · portfolio
    One stylesheet, no build step. Dark/light themes + EN/AR (RTL) modes.
    ========================================================================== */
 
@@ -299,11 +299,21 @@ html[data-theme="light"] .icon-sun { display: none; }
   /* beside the plate the name breaks on its own measure rather than balancing
      into three short lines */
   .hero-grid h1 { text-wrap: normal; }
+
+  /* Arabic name is shorter than the English one, so the text column is sized to
+     its own measure and the two columns pack against the right edge: the plate
+     keeps the same tight gap to the name and the air falls on the outside */
+  html[lang="ar"] .hero-grid {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
   .hero-figure {
-    width: clamp(15rem, 20vw, 18.5rem);
+    /* scaled to the height of the name block beside it, so the two read as one
+       composition and the plate does not hang below the link row */
+    width: clamp(14.5rem, 17.6vw, 15.75rem);
     max-width: none;
     justify-self: start;
-    margin-block-start: clamp(2rem, 3.6vw, 2.9rem);
+    margin-block-start: clamp(0.75rem, 1.4vw, 1.1rem);
   }
 }
 
@@ -344,7 +354,9 @@ h1 {
 }
 
 html[lang="ar"] h1 {
-  font-size: clamp(2.45rem, 9vw, 5.25rem);
+  /* the shorter Arabic name needs a bigger size to hold the same measure as
+     the intro and links row, so the plate still sits close to it */
+  font-size: clamp(2.45rem, 9vw, 5.9rem);
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: 0;
@@ -994,8 +1006,8 @@ main,
 .fig-soft { stroke-width: 0.7; opacity: 0.45; }
 .fig-dim { stroke: currentColor; stroke-width: 0.7; opacity: 0.55; }
 .fig-construct { stroke: currentColor; stroke-width: 0.6; opacity: 0.3; stroke-dasharray: 2 4; }
-.fig-label { fill: var(--faint); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; }
-.fig-word { fill: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; }
+.fig-label { fill: var(--faint); font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; }
+.fig-word { fill: var(--muted); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; }
 .fig-label--ar { display: none; font-family: var(--arabic); font-size: 13px; letter-spacing: 0; }
 html[lang="ar"] .fig-label--ar { display: inline; }
 html[lang="ar"] .fig-label--en { display: none; }

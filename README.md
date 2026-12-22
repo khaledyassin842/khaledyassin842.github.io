@@ -1,4 +1,4 @@
-# Khaled Ashraf Yassin — portfolio site
+# Khaled Yassin — portfolio site
 
 Static site, no build step. Upload the whole folder to any static host
 (Netlify drop, Cloudflare Pages, Vercel, GitHub Pages).
