@@ -126,6 +126,8 @@
         Array.prototype.forEach.call(cards, function (card, index) {
           items.push({ el: card, delay: (index % 2) * 70 });
         });
+        var more = section.querySelector(".work-more");
+        if (more) items.push({ el: more, delay: 90 });
       } else {
         Array.prototype.forEach.call(section.children, function (child) {
           if (!child.classList.contains("section-label")) items.push({ el: child, delay: 40 });
@@ -149,5 +151,42 @@
       if (item.delay) item.el.style.setProperty("--d", item.delay + "ms");
       observer.observe(item.el);
     });
+  }
+
+  /* Background: the grid drifts with the page, and a soft glow follows a mouse. */
+  var bgGrid = document.querySelector(".bg-grid");
+  var bgGlow = document.querySelector(".bg-glow");
+
+  if (bgGrid && !reduceMotion.matches) {
+    var scrollQueued = false;
+    var paintGrid = function () {
+      bgGrid.style.setProperty("--sy", String(window.scrollY));
+      scrollQueued = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(paintGrid);
+    }, { passive: true });
+    paintGrid();
+  }
+
+  if (bgGlow && !reduceMotion.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var glowQueued = false;
+    var gx = 0;
+    var gy = 0;
+    var paintGlow = function () {
+      bgGlow.style.setProperty("--gx", gx + "px");
+      bgGlow.style.setProperty("--gy", gy + "px");
+      glowQueued = false;
+    };
+    window.addEventListener("pointermove", function (event) {
+      gx = event.clientX;
+      gy = event.clientY;
+      if (!bgGlow.classList.contains("is-on")) bgGlow.classList.add("is-on");
+      if (glowQueued) return;
+      glowQueued = true;
+      requestAnimationFrame(paintGlow);
+    }, { passive: true });
   }
 })();
