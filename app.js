@@ -153,6 +153,41 @@
     });
   }
 
+  /* Work filter: All / Mobile / Web, no page reload. */
+  var filterBar = document.querySelector("[data-work-filter]");
+
+  if (filterBar) {
+    var filterCards = document.querySelectorAll(".work > article");
+    var filterBtns = filterBar.querySelectorAll("[data-filter]");
+
+    var applyFilter = function (kind) {
+      Array.prototype.forEach.call(filterCards, function (card) {
+        var match = kind === "all" || card.dataset.kind === kind;
+        if (match) {
+          card.classList.add("is-in");
+          card.removeAttribute("hidden");
+          card.classList.remove("card-in");
+          void card.offsetWidth;
+          card.classList.add("card-in");
+        } else {
+          card.setAttribute("hidden", "");
+          card.classList.remove("card-in");
+        }
+      });
+    };
+
+    Array.prototype.forEach.call(filterBtns, function (btn) {
+      btn.addEventListener("click", function () {
+        Array.prototype.forEach.call(filterBtns, function (other) {
+          var on = other === btn;
+          other.setAttribute("aria-pressed", on ? "true" : "false");
+          other.classList.toggle("is-active", on);
+        });
+        applyFilter(btn.dataset.filter);
+      });
+    });
+  }
+
   /* Background: the grid drifts with the page, and a soft glow follows a mouse. */
   var bgGrid = document.querySelector(".bg-grid");
   var bgGlow = document.querySelector(".bg-glow");

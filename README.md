@@ -7,9 +7,26 @@ Static site, no build step. Upload the whole folder to any static host
 
 - `index.html` — the page. Both languages live in it; only one is rendered.
 - `styles.css` — all styling, both themes, both directions.
-- `app.js` — language and theme switches only (persisted in localStorage).
+- `app.js` — language switch, theme switch, work filter, reveal-on-scroll.
+- `404.html` — not-found page in the same design (GitHub Pages serves it for
+  unknown paths automatically).
 - `assets/fonts/` — Inter (Latin) and IBM Plex Sans Arabic, self-hosted.
-- `assets/covers/` — the five project covers (SVG).
+- `assets/covers/` — the five project covers (WebP).
+- `assets/previews/` — the extra screens shown on card hover (desktop, fine
+  pointer only).
+- `assets/Khaled-Yassin-CV.pdf` — the file behind the hero's "Download CV".
+- `assets/og.jpg` — the 1200×630 link-preview card.
+- `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+
+## Sections
+
+Hero, About (with the animated blueprint figure), How I work, Selected work
+(with the All / Mobile / Web filter), Education, Courses, Services, Contact.
+
+The About figure is inline SVG: the accent curve draws itself, the three labels
+(think / design / build) land in sequence, then a slow pulse travels the curve.
+It is `aria-hidden` decoration and holds its finished state under
+`prefers-reduced-motion`.
 
 ## Swapping in a real project cover
 
@@ -27,8 +44,19 @@ project name once it is a real screenshot.
 Each card links to its own Behance case study. To change one, edit the `href` on
 that card's `<a class="card">`.
 
+## Work filter
+
+Each card carries `data-kind="mobile"` or `data-kind="web"`. The buttons in
+`.work-filter` carry `data-filter="all|mobile|web"`. Adding a card means adding
+the matching `data-kind`; the filter picks it up with no other change.
+
 ## Language and theme
 
 - `ky-lang` = `en` | `ar`, `ky-theme` = `dark` | `light` in localStorage.
 - No saved theme: the site follows the visitor's system setting.
 - No saved language: English.
+
+## Updating the CV
+
+Replace `assets/Khaled-Yassin-CV.pdf`, keeping the same filename so the hero
+button keeps working.

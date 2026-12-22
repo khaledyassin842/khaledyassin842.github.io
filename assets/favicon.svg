@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Khaled Yassin">
+  <style>
+    .bg { fill: #0b0b0c; }
+    .fg { fill: #e0a45c; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #e0a45c; }
+      .fg { fill: #0b0b0c; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="15"/>
+  <text class="fg" x="32" y="45" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="-1" text-anchor="middle">K</text>
+</svg>

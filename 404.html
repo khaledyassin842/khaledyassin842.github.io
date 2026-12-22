@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Khaled Ashraf Yassin</title>
+<meta name="robots" content="noindex">
+<meta id="theme-color" name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>
+/* Match the theme the visitor chose on the main site. */
+(function () {
+  document.documentElement.classList.add("js");
+  try {
+    var t = localStorage.getItem("ky-theme");
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    var meta = document.getElementById("theme-color");
+    if (meta) meta.setAttribute("content", t === "light" ? "#f7f5f1" : "#0b0b0c");
+  } catch (e) { /* storage blocked: keep the dark default */ }
+})();
+</script>
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body id="top">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/">
+      <span lang="en">Khaled Yassin</span><span lang="ar">خالد ياسين</span>
+    </a>
+    <a class="e404-home" href="/">Home</a>
+  </div>
+</header>
+
+<main class="wrap e404">
+  <p class="e404-code">404</p>
+  <h1 class="e404-title">
+    <span lang="en">This page doesn't exist.</span>
+    <span class="e404-ar" lang="ar" dir="rtl">الصفحة دي مش موجودة.</span>
+  </h1>
+  <p class="e404-line">
+    <span lang="en">The link may be old, or the address has a typo.</span>
+    <span class="e404-ar" lang="ar" dir="rtl">يمكن اللينك قديم، أو فيه غلطة في العنوان.</span>
+  </p>
+  <a class="e404-link" href="/">
+    <span lang="en">Back to the portfolio</span>
+    <span class="e404-ar" lang="ar" dir="rtl">ارجع للبورتفوليو</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</main>
+
+<footer class="footer wrap">
+  <p>Khaled Ashraf Yassin · UX/UI Designer</p>
+</footer>
+
+</body>
+</html>
