@@ -64,3 +64,11 @@ the matching `data-kind`; the filter picks it up with no other change.
 
 Replace `assets/Khaled-Yassin-CV.pdf`, keeping the same filename so the hero
 button keeps working.
+
+## Cache versioning
+
+GitHub Pages serves every file with `Cache-Control: max-age=600`, so a phone
+that loaded the site before a deploy can keep the old CSS and JS for ten
+minutes. `index.html` and `404.html` therefore request `styles.css?v=N` and
+`app.js?v=N`. Bump `N` in both files on any deploy that changes CSS or JS, so a
+fresh HTML fetch can never pair with a stale stylesheet.
