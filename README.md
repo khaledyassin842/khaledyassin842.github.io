@@ -24,9 +24,8 @@ project name once it is a real screenshot.
 
 ## Case study links
 
-Each card links to `https://www.behance.net/khaledYassin842` as a placeholder.
-Replace the `href` on that card's `<a class="card">` with the project's Behance
-case-study URL.
+Each card links to its own Behance case study. To change one, edit the `href` on
+that card's `<a class="card">`.
 
 ## Language and theme
 
